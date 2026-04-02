@@ -1,0 +1,12 @@
+version: "3.8"
+
+services:
+  wa-bot:
+    build: .
+    container_name: wa-bot-api
+    ports:
+      - "3015:3015"
+    volumes:
+      - ./auth_info:/app/auth_info
+      - ./data:/app/data
+    restart: unless-stopped
